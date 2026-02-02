@@ -1,0 +1,305 @@
+exchanges:
+  binance:
+    enabled: false  # Disabled - use placeholder credentials
+    api_key: "your_api_key"
+    api_secret: "your_secret"
+    testnet: true  # Start with testnet
+
+    # Trading pairs
+    symbols:
+      - BTCUSDT
+      - ETHUSDT
+
+    # Order types available
+    order_types:
+      - limit
+      - market
+      - stop_loss
+      - take_profit
+
+    # Fees
+    maker_fee: 0.0001  # 0.01%
+    taker_fee: 0.0004  # 0.04%
+
+    # Limits
+    min_order_size: 0.001  # BTC
+    max_leverage: 20
+
+    # WebSocket endpoints
+    websockets:
+      orderbook: "wss://stream.binance.com:9443/ws"
+      trades: "wss://stream.binance.com:9443/ws"
+
+  hyperliquid:
+    enabled: true  # Enabled - connecting to mainnet with real credentials
+    api_key: "0x3478a2B34c8207a85FCf8B9C0ECC8BB0E1df06e0"
+    api_secret: "86f55b0de75d1f9afe7c73546ef0d25ac1c474867a285eacdc6796ed0dfba95e"
+
+    symbols:
+      - BTC-PERP
+      - ETH-PERP
+      - HYPE-PERP
+
+    order_types:
+      - limit
+      - market
+      - stop_loss
+      - take_profit
+
+    maker_fee: -0.00002  # Maker rebate!
+    taker_fee: 0.00025   # 0.025%
+
+    min_order_size: 0.001
+    max_leverage: 50
+
+    # Hyperliquid specific
+    use_post_only: true  # Always try for maker
+
+    websockets:
+      orderbook: "wss://api.hyperliquid.xyz/ws"
+      trades: "wss://api.hyperliquid.xyz/ws"
+
+trading:
+  # Risk parameters
+  risk_per_trade: 0.10  # 10% of account per trade
+  max_open_positions: 3
+  max_daily_loss: 0.10  # Stop trading if lose 10% in a day
+
+  # Signal thresholds
+  min_signal_score: 50
+  high_confidence_threshold: 0.70
+
+  # Timeframes to track
+  timeframes:
+    - 1m
+    - 5m
+    - 15m
+    - 1h
+    - 4h
+    - 1d
+
+  # Execution preferences
+  prefer_maker: true
+  max_limit_order_wait: 5  # seconds
+  chase_price_threshold: 0.002  # 0.2%
+
+  # Position management
+  use_trailing_stop: true
+  move_to_breakeven_at: 1.5  # R-multiples
+  start_trailing_at: 3.0  # R-multiples
+
+  # Take profit allocation
+  tp_levels:
+    tp1:
+      r_multiple: 1.5
+      size_percent: 40
+    tp2:
+      r_multiple: 3.0
+      size_percent: 40
+    tp3:
+      r_multiple: 5.0
+      size_percent: 20
+
+  # ============================================================
+  # ADVANCED ORDERBOOK CONFIGURATION
+  # ============================================================
+  orderbook:
+    # Polling frequency in milliseconds
+    # 100-500ms for scalping, 1-5s for day trading, 5-30s for swing
+    polling_frequency_ms: 1000  # 1 second for day trading
+    
+    # Number of order book levels to analyze
+    depth_levels: 20
+    
+    # Time window for imbalance persistence calculation (seconds)
+    imbalance_window: 30
+    
+    # Imbalance velocity threshold for urgency detection
+    # Rate of change in imbalance ratio
+    velocity_threshold: 0.15
+    
+    # Imbalance acceleration detection
+    acceleration_threshold: 0.05
+    
+    # Liquidity event detection
+    detect_liquidity_withdrawal: true
+    liquidity_drop_threshold: 0.3  # 30% reduction = event
+    detect_depth_removal: true
+
+  # ============================================================
+  # MARKET TIMING CONFIGURATION
+  # ============================================================
+  market_timing:
+    # US market hours in UTC (typically 13:00-20:00 UTC = 8am-3pm EST)
+    # Highest volume and most reliable signals
+    us_market_hours:
+      start_utc: 13
+      end_utc: 20
+    
+    # Low liquidity hours to avoid or reduce size
+    low_liquidity_hours:
+      start_utc: 22
+      end_utc: 4
+    
+    # Weekend adjustments (crypto trades 24/7 but volume can be lower)
+    reduce_size_on_weekend: true
+    weekend_size_multiplier: 0.7  # Use 70% of normal position size
+    
+    # Timezone for position management
+    timezone: "UTC"
+
+  # ============================================================
+  # REGIME DETECTION CONFIGURATION
+  # ============================================================
+  regime_detection:
+    # Use ADX (Average Directional Index) for regime detection
+    use_adx: true
+    
+    # ADX threshold for trending vs ranging markets
+    trend_adx_threshold: 25   # ADX > 25 = trending market
+    range_adx_threshold: 20   # ADX < 20 = ranging market
+    
+    # Adapt trading strategy based on detected regime
+    adapt_strategy: true
+    
+    # Volatility-based regime detection
+    volatility_percentile_window: 24  # hours
+    high_volatility_percentile: 75
+    low_volatility_percentile: 25
+    
+    # Regime-specific adjustments
+    trending_regime:
+      position_size_multiplier: 1.2  # More aggressive in trends
+      tp_adjustment: 1.0
+      sl_adjustment: 0.9  # Tighter stops in trends
+    
+    ranging_regime:
+      position_size_multiplier: 0.8  # More conservative in ranges
+      tp_adjustment: 0.8  # Reduce targets
+      sl_adjustment: 1.1  # Wider stops in ranges
+    
+    high_volatility:
+      position_size_multiplier: 0.7  # Reduce size in high vol
+      max_daily_loss: 0.03  # 3% instead of 5%
+    
+    low_volatility:
+      position_size_multiplier: 1.1  # Increase size in low vol
+
+  # ============================================================
+  # ADVANCED EXECUTION CONFIGURATION
+  # ============================================================
+  execution:
+    # Slippage tolerance
+    max_slippage_pct: 0.5  # Maximum acceptable slippage 0.5%
+    
+    # Partial fill handling
+    partial_fill_timeout: 10  # seconds to wait for remaining fill
+    
+    # Retry attempts for failed orders
+    retry_attempts: 3
+    retry_delay_ms: 100
+    
+    # Correlation check between open positions
+    check_position_correlation: true
+    max_correlation: 0.7  # Don't open correlated positions
+    
+    # Imbalance velocity-based execution urgency
+    use_imbalance_velocity: true
+    
+    # Price chasing parameters
+    enable_price_chasing: true
+    chase_price_max_iterations: 3  # How many times to re-quote
+    chase_price_interval_ms: 500  # Milliseconds between re-quotes
+    
+    # Order management
+    cancel_unfilled_after_seconds: 30
+    check_fill_status_interval_ms: 1000
+
+risk_management:
+  # Position correlation limits
+  max_correlated_positions: 1  # Only 1 highly correlated position
+  correlation_window_hours: 4
+  
+  # Dynamic risk adjustment
+  use_dynamic_risk: true
+  
+  # Equity curve drawdown limits
+  max_daily_drawdown_pct: 0.10   # 10%
+  max_weekly_drawdown_pct: 0.20  # 20%
+  max_monthly_drawdown_pct: 0.30 # 30%
+  
+  # Recovery settings
+  reduce_size_after_loss: true
+  loss_threshold_pct: 0.05  # After 5% loss
+  size_reduction_factor: 0.8  # Use 80% normal size
+  
+  # Profit taking
+  close_at_daily_profit_target: true
+  daily_profit_target_pct: 0.02  # Close all after 2% daily profit
+  
+  close_at_weekly_profit_target: true
+  weekly_profit_target_pct: 0.05  # Close all after 5% weekly profit
+
+database:
+  type: sqlite  # or timescale
+  path: "trading_bot.db"
+  
+  # Database optimization
+  enable_wal_mode: true  # Write-Ahead Logging for concurrency
+  journal_mode: "WAL"
+  synchronous: "NORMAL"
+  cache_size: 10000
+
+logging:
+  level: INFO
+  file: "logs/trading_bot.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+  
+  # Detailed logging sections
+  log_orderbook_data: false  # Can be very verbose
+  log_all_signals: true
+  log_risk_calculations: true
+  log_execution_details: true
+  log_regime_changes: true
+
+# ============================================================
+# BACKTESTING CONFIGURATION
+# ============================================================
+backtest:
+  enabled: false
+  
+  # Backtest data
+  start_date: "2024-01-01"
+  end_date: "2024-12-31"
+  
+  # Backtest parameters
+  initial_capital: 10000
+  slippage_pct: 0.1  # Assume 0.1% slippage in backtest
+  commission_pct: 0.025  # Binance taker fee
+  
+  # Performance metrics
+  calculate_sharpe_ratio: true
+  calculate_sortino_ratio: true
+  calculate_maximum_drawdown: true
+  calculate_win_rate: true
+
+# ============================================================
+# MONITORING & ALERTS
+# ============================================================
+monitoring:
+  # Health checks
+  check_exchange_connection_interval_seconds: 60
+  check_database_health_interval_seconds: 300
+  
+  # Performance monitoring
+  track_pnl: true
+  track_win_rate: true
+  track_average_trade_duration: true
+  
+  # Alerts (for future integration with email/discord/slack)
+  alert_on_critical_error: true
+  alert_on_position_closed: false
+  alert_on_daily_profit_target: true
+  alert_on_daily_loss_limit: true
+  alert_on_regime_change: true

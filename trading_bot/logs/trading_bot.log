@@ -1,0 +1,1257 @@
+2026-02-02 11:12:35 - root - INFO - Logging system initialized
+2026-02-02 11:12:35 - root - INFO - Log level: INFO
+2026-02-02 11:12:35 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:13:12 - root - INFO - Logging system initialized
+2026-02-02 11:13:12 - root - INFO - Log level: INFO
+2026-02-02 11:13:12 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:13:12 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 11:13:12 - __main__ - INFO - Starting trading bot...
+2026-02-02 11:13:12 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 11:13:12 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 11:13:12 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 11:13:12 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 11:13:12 - data.trades - INFO - Initializing trade manager...
+2026-02-02 11:13:12 - data.trades - INFO - Trade manager initialized
+2026-02-02 11:13:12 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 11:13:12 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 11:13:12 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 11:13:12 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 11:13:12 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 11:13:12 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 11:13:12 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 11:13:12 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 11:13:12 - signals.generator - INFO - Signal generator initialized
+2026-02-02 11:13:12 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 11:13:12 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 11:13:12 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 11:13:12 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 11:13:12 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 11:13:12 - execution.exchange_wrapper - INFO - Binance exchange initialized
+2026-02-02 11:13:12 - execution.exchange_wrapper - INFO - Initializing binance exchange wrapper...
+2026-02-02 11:13:12 - execution.exchange_wrapper - ERROR - Failed to initialize binance: binance GET https://api.binance.com/sapi/v1/capital/config/getall?timestamp=1770019992520&recvWindow=10000&signature=f1424e073644f7f549d78c7e96e37bd0928a2711130f85baf2686177fc995522
+2026-02-02 11:13:12 - __main__ - ERROR - Critical error in trading bot: binance GET https://api.binance.com/sapi/v1/capital/config/getall?timestamp=1770019992520&recvWindow=10000&signature=f1424e073644f7f549d78c7e96e37bd0928a2711130f85baf2686177fc995522
+2026-02-02 11:13:12 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 11:13:12 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 11:13:12 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 11:13:12 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 11:13:12 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 11:13:12 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 11:13:12 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 11:13:12 - data.trades - INFO - Shutting down trade manager
+2026-02-02 11:13:12 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 11:13:12 - data.database - INFO - Database connection closed
+2026-02-02 11:13:12 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 11:13:12 - ccxt.base.exchange - WARNING - binance requires to release all resources with an explicit call to the .close() coroutine. If you are using the exchange instance with async coroutines, add `await exchange.close()` to your code into a place when you're done with the exchange and don't need the exchange instance anymore (at the end of your async coroutine).
+2026-02-02 11:13:12 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x00000238D77D2050>
+2026-02-02 11:13:55 - root - INFO - Logging system initialized
+2026-02-02 11:13:55 - root - INFO - Log level: INFO
+2026-02-02 11:13:55 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:13:55 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 11:13:55 - __main__ - INFO - Starting trading bot...
+2026-02-02 11:13:55 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 11:13:55 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 11:13:55 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 11:13:55 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 11:13:55 - data.trades - INFO - Initializing trade manager...
+2026-02-02 11:13:55 - data.trades - INFO - Trade manager initialized
+2026-02-02 11:13:55 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 11:13:55 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 11:13:55 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 11:13:55 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 11:13:55 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 11:13:55 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 11:13:55 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 11:13:55 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 11:13:55 - signals.generator - INFO - Signal generator initialized
+2026-02-02 11:13:55 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 11:13:55 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 11:13:55 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 11:13:55 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 11:13:55 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 11:13:55 - execution.exchange_wrapper - INFO - Hyperliquid exchange initialized (mainnet)
+2026-02-02 11:13:55 - execution.exchange_wrapper - INFO - Initializing hyperliquid exchange wrapper...
+2026-02-02 11:13:55 - execution.exchange_wrapper - ERROR - Failed to initialize hyperliquid: hyperliquid fetchBalance() requires a user parameter inside 'params' or the wallet address set
+2026-02-02 11:13:55 - __main__ - ERROR - Critical error in trading bot: hyperliquid fetchBalance() requires a user parameter inside 'params' or the wallet address set
+2026-02-02 11:13:55 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 11:13:55 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 11:13:55 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 11:13:55 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 11:13:55 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 11:13:55 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 11:13:55 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 11:13:55 - data.trades - INFO - Shutting down trade manager
+2026-02-02 11:13:55 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 11:13:55 - data.database - INFO - Database connection closed
+2026-02-02 11:13:55 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 11:14:16 - root - INFO - Logging system initialized
+2026-02-02 11:14:16 - root - INFO - Log level: INFO
+2026-02-02 11:14:16 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:14:16 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 11:14:16 - __main__ - INFO - Starting trading bot...
+2026-02-02 11:14:16 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 11:14:16 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 11:14:16 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 11:14:16 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 11:14:16 - data.trades - INFO - Initializing trade manager...
+2026-02-02 11:14:16 - data.trades - INFO - Trade manager initialized
+2026-02-02 11:14:16 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 11:14:16 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 11:14:16 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 11:14:16 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 11:14:16 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 11:14:16 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 11:14:16 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 11:14:16 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 11:14:16 - signals.generator - INFO - Signal generator initialized
+2026-02-02 11:14:16 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 11:14:16 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 11:14:16 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 11:14:16 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 11:14:16 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 11:14:16 - execution.exchange_wrapper - INFO - Hyperliquid exchange initialized (mainnet)
+2026-02-02 11:14:16 - execution.exchange_wrapper - INFO - Initializing hyperliquid exchange wrapper...
+2026-02-02 11:14:16 - execution.exchange_wrapper - ERROR - Failed to initialize hyperliquid: hyperliquid POST https://api.hyperliquid.xyz/info
+2026-02-02 11:14:16 - __main__ - ERROR - Critical error in trading bot: hyperliquid POST https://api.hyperliquid.xyz/info
+2026-02-02 11:14:16 - ccxt.base.exchange - WARNING - hyperliquid requires to release all resources with an explicit call to the .close() coroutine. If you are using the exchange instance with async coroutines, add `await exchange.close()` to your code into a place when you're done with the exchange and don't need the exchange instance anymore (at the end of your async coroutine).
+2026-02-02 11:14:16 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 11:14:16 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 11:14:16 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 11:14:16 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 11:14:16 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 11:14:16 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 11:14:16 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 11:14:16 - data.trades - INFO - Shutting down trade manager
+2026-02-02 11:14:16 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 11:14:16 - data.database - INFO - Database connection closed
+2026-02-02 11:14:16 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 11:14:16 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000029B06A04DD0>
+2026-02-02 11:14:50 - root - INFO - Logging system initialized
+2026-02-02 11:14:50 - root - INFO - Log level: INFO
+2026-02-02 11:14:50 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:14:50 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 11:14:50 - __main__ - INFO - Starting trading bot...
+2026-02-02 11:14:50 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 11:14:50 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 11:14:50 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 11:14:50 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 11:14:50 - data.trades - INFO - Initializing trade manager...
+2026-02-02 11:14:50 - data.trades - INFO - Trade manager initialized
+2026-02-02 11:14:50 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 11:14:50 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 11:14:50 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 11:14:50 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 11:14:50 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 11:14:50 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 11:14:50 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 11:14:50 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 11:14:50 - signals.generator - INFO - Signal generator initialized
+2026-02-02 11:14:50 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 11:14:50 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 11:14:50 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 11:14:50 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 11:14:50 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 11:14:50 - execution.position_tracker - INFO - Initializing position tracker...
+2026-02-02 11:14:50 - execution.position_tracker - INFO - Position tracker initialized
+2026-02-02 11:14:50 - execution.order_manager - INFO - Order manager initialized
+2026-02-02 11:14:50 - __main__ - INFO - All components initialized successfully
+2026-02-02 11:14:50 - __main__ - ERROR - Critical error in trading bot: Passing coroutines is forbidden, use tasks explicitly.
+2026-02-02 11:14:50 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 11:14:50 - __main__ - INFO - Starting data collection...
+2026-02-02 11:14:50 - __main__ - INFO - Starting trading loop...
+2026-02-02 11:14:50 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 11:14:50 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 11:14:50 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 11:14:50 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 11:14:50 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 11:14:50 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 11:14:50 - data.trades - INFO - Shutting down trade manager
+2026-02-02 11:14:50 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 11:14:50 - data.orderbook - INFO - Starting order book data collection...
+2026-02-02 11:14:50 - data.trades - INFO - Starting trade data collection...
+2026-02-02 11:14:50 - data.ohlcv - INFO - Starting OHLCV data collection...
+2026-02-02 11:14:50 - data.exchange_data - INFO - Starting exchange data collection...
+2026-02-02 11:14:50 - data.exchange_data - INFO - Starting funding rate collection
+2026-02-02 11:14:50 - data.exchange_data - INFO - Starting open interest collection
+2026-02-02 11:14:50 - data.exchange_data - INFO - Starting liquidation collection
+2026-02-02 11:14:50 - data.exchange_data - INFO - Starting mark price collection
+2026-02-02 11:14:50 - data.database - INFO - Database connection closed
+2026-02-02 11:14:50 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 11:15:02 - root - INFO - Logging system initialized
+2026-02-02 11:15:02 - root - INFO - Log level: INFO
+2026-02-02 11:15:02 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:15:03 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 11:15:03 - __main__ - INFO - Starting trading bot...
+2026-02-02 11:15:03 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 11:15:03 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 11:15:03 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 11:15:03 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 11:15:03 - data.trades - INFO - Initializing trade manager...
+2026-02-02 11:15:03 - data.trades - INFO - Trade manager initialized
+2026-02-02 11:15:03 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 11:15:03 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 11:15:03 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 11:15:03 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 11:15:03 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 11:15:03 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 11:15:03 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 11:15:03 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 11:15:03 - signals.generator - INFO - Signal generator initialized
+2026-02-02 11:15:03 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 11:15:03 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 11:15:03 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 11:15:03 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 11:15:03 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 11:15:03 - execution.position_tracker - INFO - Initializing position tracker...
+2026-02-02 11:15:03 - execution.position_tracker - INFO - Position tracker initialized
+2026-02-02 11:15:03 - execution.order_manager - INFO - Order manager initialized
+2026-02-02 11:15:03 - __main__ - INFO - All components initialized successfully
+2026-02-02 11:15:03 - __main__ - ERROR - Critical error in trading bot: Passing coroutines is forbidden, use tasks explicitly.
+2026-02-02 11:15:03 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 11:15:03 - __main__ - INFO - Starting data collection...
+2026-02-02 11:15:03 - __main__ - INFO - Starting trading loop...
+2026-02-02 11:15:03 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 11:15:03 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 11:15:03 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 11:15:03 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 11:15:03 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 11:15:03 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 11:15:03 - data.trades - INFO - Shutting down trade manager
+2026-02-02 11:15:03 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 11:15:03 - data.orderbook - INFO - Starting order book data collection...
+2026-02-02 11:15:03 - data.trades - INFO - Starting trade data collection...
+2026-02-02 11:15:03 - data.ohlcv - INFO - Starting OHLCV data collection...
+2026-02-02 11:15:03 - data.exchange_data - INFO - Starting exchange data collection...
+2026-02-02 11:15:03 - data.exchange_data - INFO - Starting funding rate collection
+2026-02-02 11:15:03 - data.exchange_data - INFO - Starting open interest collection
+2026-02-02 11:15:03 - data.exchange_data - INFO - Starting liquidation collection
+2026-02-02 11:15:03 - data.exchange_data - INFO - Starting mark price collection
+2026-02-02 11:15:03 - data.database - INFO - Database connection closed
+2026-02-02 11:15:03 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 11:16:03 - root - INFO - Logging system initialized
+2026-02-02 11:16:03 - root - INFO - Log level: INFO
+2026-02-02 11:16:03 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:16:03 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 11:16:03 - __main__ - INFO - Starting trading bot...
+2026-02-02 11:16:03 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 11:16:03 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 11:16:03 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 11:16:03 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 11:16:03 - data.trades - INFO - Initializing trade manager...
+2026-02-02 11:16:03 - data.trades - INFO - Trade manager initialized
+2026-02-02 11:16:03 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 11:16:03 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 11:16:03 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 11:16:03 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 11:16:03 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 11:16:03 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 11:16:03 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 11:16:03 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 11:16:03 - signals.generator - INFO - Signal generator initialized
+2026-02-02 11:16:03 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 11:16:03 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 11:16:03 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 11:16:03 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 11:16:03 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 11:16:03 - execution.position_tracker - INFO - Initializing position tracker...
+2026-02-02 11:16:03 - execution.position_tracker - INFO - Position tracker initialized
+2026-02-02 11:16:03 - execution.order_manager - INFO - Order manager initialized
+2026-02-02 11:16:03 - __main__ - INFO - All components initialized successfully
+2026-02-02 11:16:03 - __main__ - INFO - Starting data collection...
+2026-02-02 11:16:03 - __main__ - INFO - Starting trading loop...
+2026-02-02 11:16:03 - data.orderbook - INFO - Starting order book data collection...
+2026-02-02 11:16:03 - data.trades - INFO - Starting trade data collection...
+2026-02-02 11:16:03 - data.ohlcv - INFO - Starting OHLCV data collection...
+2026-02-02 11:16:03 - data.exchange_data - INFO - Starting exchange data collection...
+2026-02-02 11:16:03 - data.exchange_data - INFO - Starting funding rate collection
+2026-02-02 11:16:03 - data.exchange_data - INFO - Starting open interest collection
+2026-02-02 11:16:03 - data.exchange_data - INFO - Starting liquidation collection
+2026-02-02 11:16:03 - data.exchange_data - INFO - Starting mark price collection
+2026-02-02 11:30:10 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:30:16 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:34:00 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:34:00 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:34:28 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:34:58 - root - INFO - Logging system initialized
+2026-02-02 11:34:58 - root - INFO - Log level: INFO
+2026-02-02 11:34:58 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:34:58 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 11:34:58 - __main__ - INFO - Starting trading bot...
+2026-02-02 11:34:58 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 11:34:58 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 11:34:58 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 11:34:58 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 11:34:58 - data.trades - INFO - Initializing trade manager...
+2026-02-02 11:34:58 - data.trades - INFO - Trade manager initialized
+2026-02-02 11:34:58 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 11:34:58 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 11:34:58 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 11:34:58 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 11:34:58 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 11:34:58 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 11:34:58 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 11:34:58 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 11:34:58 - signals.generator - INFO - Signal generator initialized
+2026-02-02 11:34:58 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 11:34:58 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 11:34:58 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 11:34:58 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 11:34:58 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 11:34:58 - execution.position_tracker - INFO - Initializing position tracker...
+2026-02-02 11:34:58 - execution.position_tracker - INFO - Position tracker initialized
+2026-02-02 11:34:58 - execution.order_manager - INFO - Order manager initialized
+2026-02-02 11:34:58 - __main__ - INFO - All components initialized successfully
+2026-02-02 11:34:58 - __main__ - INFO - Starting data collection...
+2026-02-02 11:34:58 - __main__ - INFO - Starting trading loop...
+2026-02-02 11:34:58 - data.orderbook - INFO - Starting order book data collection...
+2026-02-02 11:34:58 - data.trades - INFO - Starting trade data collection...
+2026-02-02 11:34:58 - data.ohlcv - INFO - Starting OHLCV data collection...
+2026-02-02 11:34:58 - data.exchange_data - INFO - Starting exchange data collection...
+2026-02-02 11:34:58 - data.exchange_data - INFO - Starting funding rate collection
+2026-02-02 11:34:58 - data.exchange_data - INFO - Starting open interest collection
+2026-02-02 11:34:58 - data.exchange_data - INFO - Starting liquidation collection
+2026-02-02 11:34:58 - data.exchange_data - INFO - Starting mark price collection
+2026-02-02 11:43:33 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:43:35 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:44:12 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:44:16 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:44:32 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:47:15 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:47:21 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:49:25 - root - INFO - Logging system initialized
+2026-02-02 11:49:25 - root - INFO - Log level: INFO
+2026-02-02 11:49:25 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:49:25 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 11:49:25 - __main__ - INFO - Starting trading bot...
+2026-02-02 11:49:25 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 11:49:25 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 11:49:25 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 11:49:25 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 11:49:25 - data.trades - INFO - Initializing trade manager...
+2026-02-02 11:49:25 - data.trades - INFO - Trade manager initialized
+2026-02-02 11:49:25 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 11:49:25 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 11:49:25 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 11:49:25 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 11:49:25 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 11:49:25 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 11:49:25 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 11:49:25 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 11:49:25 - signals.generator - INFO - Signal generator initialized
+2026-02-02 11:49:25 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 11:49:25 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 11:49:25 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 11:49:25 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 11:49:25 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 11:49:25 - execution.exchange_wrapper - INFO - Hyperliquid exchange initialized (mainnet)
+2026-02-02 11:49:25 - execution.exchange_wrapper - INFO - Initializing hyperliquid exchange wrapper...
+2026-02-02 11:49:25 - execution.exchange_wrapper - ERROR - Failed to initialize hyperliquid: hyperliquid POST https://api.hyperliquid.xyz/info
+2026-02-02 11:49:25 - __main__ - ERROR - Critical error in trading bot: hyperliquid POST https://api.hyperliquid.xyz/info
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\resolver.py", line 117, in resolve
+    resp = await self._resolver.getaddrinfo(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aiodns.error.DNSError: (11, 'Could not contact DNS servers')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1562, in _create_direct_connection
+    hosts = await self._resolve_host(host, port, traces=traces)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1178, in _resolve_host
+    return await asyncio.shield(resolved_host_task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1209, in _resolve_host_with_throttle
+    addrs = await self._resolver.resolve(host, port, family=self._family)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\resolver.py", line 126, in resolve
+    raise OSError(None, msg) from exc
+OSError: [Errno None] Could not contact DNS servers
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 217, in fetch
+    async with session_method(yarl.URL(url, encoded=True),
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 1510, in __aenter__
+    self._resp: _RetType = await self._coro
+                           ^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 779, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 734, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 672, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1239, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1568, in _create_direct_connection
+    raise ClientConnectorDNSError(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host api.hyperliquid.xyz:443 ssl:default [Could not contact DNS servers]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 161, in run
+    await self.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 99, in initialize
+    await self.order_manager.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\order_manager.py", line 55, in initialize
+    await wrapper.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 97, in initialize
+    balance = await self.exchange.fetch_balance({'user': wallet_address})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\hyperliquid.py", line 1070, in fetch_balance
+    response = await self.publicPostInfo(self.extend(request, params))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 994, in request
+    return await self.fetch2(path, api, method, params, headers, body, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 988, in fetch2
+    raise e
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 978, in fetch2
+    return await self.fetch(request['url'], request['method'], request['headers'], request['body'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 257, in fetch
+    raise ExchangeNotAvailable(details) from e
+ccxt.base.errors.ExchangeNotAvailable: hyperliquid POST https://api.hyperliquid.xyz/info
+2026-02-02 11:49:25 - ccxt.base.exchange - WARNING - hyperliquid requires to release all resources with an explicit call to the .close() coroutine. If you are using the exchange instance with async coroutines, add `await exchange.close()` to your code into a place when you're done with the exchange and don't need the exchange instance anymore (at the end of your async coroutine).
+2026-02-02 11:49:25 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 11:49:25 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 11:49:25 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 11:49:25 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 11:49:25 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 11:49:25 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 11:49:25 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 11:49:25 - data.trades - INFO - Shutting down trade manager
+2026-02-02 11:49:25 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 11:49:25 - data.database - INFO - Database connection closed
+2026-02-02 11:49:25 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 11:49:25 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x00000278BF598E50>
+2026-02-02 11:49:31 - root - INFO - Logging system initialized
+2026-02-02 11:49:31 - root - INFO - Log level: INFO
+2026-02-02 11:49:31 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:49:31 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 11:49:31 - __main__ - INFO - Starting trading bot...
+2026-02-02 11:49:31 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 11:49:31 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 11:49:31 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 11:49:31 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 11:49:31 - data.trades - INFO - Initializing trade manager...
+2026-02-02 11:49:31 - data.trades - INFO - Trade manager initialized
+2026-02-02 11:49:31 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 11:49:31 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 11:49:31 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 11:49:31 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 11:49:31 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 11:49:31 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 11:49:31 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 11:49:31 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 11:49:31 - signals.generator - INFO - Signal generator initialized
+2026-02-02 11:49:31 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 11:49:31 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 11:49:31 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 11:49:31 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 11:49:31 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 11:49:31 - execution.exchange_wrapper - INFO - Hyperliquid exchange initialized (mainnet)
+2026-02-02 11:49:31 - execution.exchange_wrapper - INFO - Initializing hyperliquid exchange wrapper...
+2026-02-02 11:49:31 - execution.exchange_wrapper - ERROR - Failed to initialize hyperliquid: hyperliquid POST https://api.hyperliquid.xyz/info
+2026-02-02 11:49:31 - __main__ - ERROR - Critical error in trading bot: hyperliquid POST https://api.hyperliquid.xyz/info
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\resolver.py", line 117, in resolve
+    resp = await self._resolver.getaddrinfo(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aiodns.error.DNSError: (11, 'Could not contact DNS servers')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1562, in _create_direct_connection
+    hosts = await self._resolve_host(host, port, traces=traces)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1178, in _resolve_host
+    return await asyncio.shield(resolved_host_task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1209, in _resolve_host_with_throttle
+    addrs = await self._resolver.resolve(host, port, family=self._family)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\resolver.py", line 126, in resolve
+    raise OSError(None, msg) from exc
+OSError: [Errno None] Could not contact DNS servers
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 217, in fetch
+    async with session_method(yarl.URL(url, encoded=True),
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 1510, in __aenter__
+    self._resp: _RetType = await self._coro
+                           ^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 779, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 734, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 672, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1239, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1568, in _create_direct_connection
+    raise ClientConnectorDNSError(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host api.hyperliquid.xyz:443 ssl:default [Could not contact DNS servers]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 161, in run
+    await self.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 99, in initialize
+    await self.order_manager.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\order_manager.py", line 55, in initialize
+    await wrapper.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 97, in initialize
+    balance = await self.exchange.fetch_balance({'user': wallet_address})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\hyperliquid.py", line 1070, in fetch_balance
+    response = await self.publicPostInfo(self.extend(request, params))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 994, in request
+    return await self.fetch2(path, api, method, params, headers, body, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 988, in fetch2
+    raise e
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 978, in fetch2
+    return await self.fetch(request['url'], request['method'], request['headers'], request['body'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 257, in fetch
+    raise ExchangeNotAvailable(details) from e
+ccxt.base.errors.ExchangeNotAvailable: hyperliquid POST https://api.hyperliquid.xyz/info
+2026-02-02 11:49:31 - ccxt.base.exchange - WARNING - hyperliquid requires to release all resources with an explicit call to the .close() coroutine. If you are using the exchange instance with async coroutines, add `await exchange.close()` to your code into a place when you're done with the exchange and don't need the exchange instance anymore (at the end of your async coroutine).
+2026-02-02 11:49:31 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 11:49:31 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 11:49:31 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 11:49:31 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 11:49:31 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 11:49:31 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 11:49:31 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 11:49:31 - data.trades - INFO - Shutting down trade manager
+2026-02-02 11:49:31 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 11:49:31 - data.database - INFO - Database connection closed
+2026-02-02 11:49:31 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 11:49:32 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x00000124D69B8450>
+2026-02-02 11:50:10 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:50:14 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:50:19 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:50:31 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:50:38 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:51:02 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:51:10 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:51:30 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:51:41 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:52:56 - root - INFO - Logging system initialized
+2026-02-02 11:52:56 - root - INFO - Log level: INFO
+2026-02-02 11:52:56 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:52:56 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 11:52:56 - __main__ - INFO - Starting trading bot...
+2026-02-02 11:52:56 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 11:52:56 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 11:52:56 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 11:52:56 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 11:52:56 - data.trades - INFO - Initializing trade manager...
+2026-02-02 11:52:56 - data.trades - INFO - Trade manager initialized
+2026-02-02 11:52:56 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 11:52:56 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 11:52:56 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 11:52:56 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 11:52:56 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 11:52:56 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 11:52:56 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 11:52:56 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 11:52:56 - signals.generator - INFO - Signal generator initialized
+2026-02-02 11:52:56 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 11:52:56 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 11:52:56 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 11:52:56 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 11:52:56 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 11:52:56 - execution.position_tracker - INFO - Initializing position tracker...
+2026-02-02 11:52:56 - execution.position_tracker - INFO - Position tracker initialized
+2026-02-02 11:52:56 - execution.order_manager - INFO - Order manager initialized
+2026-02-02 11:52:56 - __main__ - INFO - All components initialized successfully
+2026-02-02 11:52:56 - __main__ - INFO - Starting data collection...
+2026-02-02 11:52:56 - __main__ - INFO - Starting trading loop...
+2026-02-02 11:52:56 - data.orderbook - INFO - Starting order book data collection...
+2026-02-02 11:52:56 - data.trades - INFO - Starting trade data collection...
+2026-02-02 11:52:56 - data.ohlcv - INFO - Starting OHLCV data collection...
+2026-02-02 11:52:56 - data.exchange_data - INFO - Starting exchange data collection...
+2026-02-02 11:52:56 - data.exchange_data - INFO - Starting funding rate collection
+2026-02-02 11:52:56 - data.exchange_data - INFO - Starting open interest collection
+2026-02-02 11:52:56 - data.exchange_data - INFO - Starting liquidation collection
+2026-02-02 11:52:56 - data.exchange_data - INFO - Starting mark price collection
+2026-02-02 11:54:33 - __main__ - INFO - Received signal 2, initiating graceful shutdown...
+2026-02-02 11:54:33 - __main__ - INFO - Data collection cancelled during shutdown
+2026-02-02 11:54:33 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 11:54:33 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 11:54:33 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 11:54:33 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 11:54:33 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 11:54:33 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 11:54:33 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 11:54:33 - data.trades - INFO - Shutting down trade manager
+2026-02-02 11:54:33 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 11:54:33 - data.database - INFO - Database connection closed
+2026-02-02 11:54:33 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 11:55:35 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:56:36 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:56:56 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:57:08 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:57:31 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:57:38 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:57:43 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:57:49 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:57:54 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:58:55 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 11:59:03 - root - INFO - Logging system initialized
+2026-02-02 11:59:03 - root - INFO - Log level: INFO
+2026-02-02 11:59:03 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 11:59:03 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 11:59:03 - __main__ - INFO - Starting trading bot...
+2026-02-02 11:59:03 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 11:59:03 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 11:59:03 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 11:59:03 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 11:59:03 - data.trades - INFO - Initializing trade manager...
+2026-02-02 11:59:03 - data.trades - INFO - Trade manager initialized
+2026-02-02 11:59:03 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 11:59:03 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 11:59:03 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 11:59:03 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 11:59:03 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 11:59:03 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 11:59:03 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 11:59:03 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 11:59:03 - signals.generator - INFO - Signal generator initialized
+2026-02-02 11:59:03 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 11:59:03 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 11:59:03 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 11:59:03 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 11:59:03 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 11:59:03 - execution.exchange_wrapper - INFO - Hyperliquid exchange initialized (mainnet)
+2026-02-02 11:59:03 - execution.exchange_wrapper - INFO - Initializing hyperliquid exchange wrapper...
+2026-02-02 11:59:03 - execution.exchange_wrapper - ERROR - Failed to initialize hyperliquid: hyperliquid POST https://api.hyperliquid.xyz/info
+2026-02-02 11:59:03 - __main__ - ERROR - Critical error in trading bot: hyperliquid POST https://api.hyperliquid.xyz/info
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\resolver.py", line 117, in resolve
+    resp = await self._resolver.getaddrinfo(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aiodns.error.DNSError: (11, 'Could not contact DNS servers')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1562, in _create_direct_connection
+    hosts = await self._resolve_host(host, port, traces=traces)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1178, in _resolve_host
+    return await asyncio.shield(resolved_host_task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1209, in _resolve_host_with_throttle
+    addrs = await self._resolver.resolve(host, port, family=self._family)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\resolver.py", line 126, in resolve
+    raise OSError(None, msg) from exc
+OSError: [Errno None] Could not contact DNS servers
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 217, in fetch
+    async with session_method(yarl.URL(url, encoded=True),
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 1510, in __aenter__
+    self._resp: _RetType = await self._coro
+                           ^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 779, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 734, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 672, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1239, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1568, in _create_direct_connection
+    raise ClientConnectorDNSError(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host api.hyperliquid.xyz:443 ssl:default [Could not contact DNS servers]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 161, in run
+    await self.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 99, in initialize
+    await self.order_manager.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\order_manager.py", line 55, in initialize
+    await wrapper.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 97, in initialize
+    balance = await self.exchange.fetch_balance({'user': wallet_address})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\hyperliquid.py", line 1070, in fetch_balance
+    response = await self.publicPostInfo(self.extend(request, params))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 994, in request
+    return await self.fetch2(path, api, method, params, headers, body, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 988, in fetch2
+    raise e
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 978, in fetch2
+    return await self.fetch(request['url'], request['method'], request['headers'], request['body'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 257, in fetch
+    raise ExchangeNotAvailable(details) from e
+ccxt.base.errors.ExchangeNotAvailable: hyperliquid POST https://api.hyperliquid.xyz/info
+2026-02-02 11:59:03 - ccxt.base.exchange - WARNING - hyperliquid requires to release all resources with an explicit call to the .close() coroutine. If you are using the exchange instance with async coroutines, add `await exchange.close()` to your code into a place when you're done with the exchange and don't need the exchange instance anymore (at the end of your async coroutine).
+2026-02-02 11:59:03 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 11:59:03 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 11:59:03 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 11:59:03 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 11:59:03 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 11:59:03 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 11:59:03 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 11:59:03 - data.trades - INFO - Shutting down trade manager
+2026-02-02 11:59:03 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 11:59:03 - data.database - INFO - Database connection closed
+2026-02-02 11:59:03 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 11:59:03 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000026B6ADE8410>
+2026-02-02 12:03:22 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 12:04:39 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 12:04:50 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 12:05:06 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 12:07:42 - __main__ - INFO - Received signal 2, initiating shutdown...
+2026-02-02 12:07:56 - root - INFO - Logging system initialized
+2026-02-02 12:07:56 - root - INFO - Log level: INFO
+2026-02-02 12:07:56 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 12:07:56 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 12:07:56 - __main__ - INFO - Starting trading bot...
+2026-02-02 12:07:56 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 12:07:56 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 12:07:56 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 12:07:56 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 12:07:56 - data.trades - INFO - Initializing trade manager...
+2026-02-02 12:07:56 - data.trades - INFO - Trade manager initialized
+2026-02-02 12:07:56 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 12:07:56 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 12:07:56 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 12:07:56 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 12:07:56 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 12:07:56 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 12:07:56 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 12:07:56 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 12:07:56 - signals.generator - INFO - Signal generator initialized
+2026-02-02 12:07:56 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 12:07:56 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 12:07:56 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 12:07:56 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 12:07:56 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 12:07:56 - execution.exchange_wrapper - INFO - Hyperliquid exchange initialized (mainnet)
+2026-02-02 12:07:56 - execution.exchange_wrapper - INFO - Initializing hyperliquid exchange wrapper...
+2026-02-02 12:07:56 - execution.exchange_wrapper - ERROR - Failed to initialize hyperliquid: hyperliquid POST https://api.hyperliquid.xyz/info
+2026-02-02 12:07:56 - __main__ - ERROR - Critical error in trading bot: hyperliquid POST https://api.hyperliquid.xyz/info
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\resolver.py", line 117, in resolve
+    resp = await self._resolver.getaddrinfo(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+aiodns.error.DNSError: (11, 'Could not contact DNS servers')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1562, in _create_direct_connection
+    hosts = await self._resolve_host(host, port, traces=traces)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1178, in _resolve_host
+    return await asyncio.shield(resolved_host_task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1209, in _resolve_host_with_throttle
+    addrs = await self._resolver.resolve(host, port, family=self._family)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\resolver.py", line 126, in resolve
+    raise OSError(None, msg) from exc
+OSError: [Errno None] Could not contact DNS servers
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 217, in fetch
+    async with session_method(yarl.URL(url, encoded=True),
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 1510, in __aenter__
+    self._resp: _RetType = await self._coro
+                           ^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 779, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\client.py", line 734, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 672, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1239, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\aiohttp\connector.py", line 1568, in _create_direct_connection
+    raise ClientConnectorDNSError(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host api.hyperliquid.xyz:443 ssl:default [Could not contact DNS servers]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 161, in run
+    await self.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 99, in initialize
+    await self.order_manager.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\order_manager.py", line 55, in initialize
+    await wrapper.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 109, in initialize
+    balance = await self._fetch_balance_with_retry({'user': wallet_address})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 139, in _fetch_balance_with_retry
+    return await self.exchange.fetch_balance(params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\hyperliquid.py", line 1070, in fetch_balance
+    response = await self.publicPostInfo(self.extend(request, params))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 994, in request
+    return await self.fetch2(path, api, method, params, headers, body, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 988, in fetch2
+    raise e
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 978, in fetch2
+    return await self.fetch(request['url'], request['method'], request['headers'], request['body'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\AppData\Local\Programs\Python\Python311\Lib\site-packages\ccxt\async_support\base\exchange.py", line 257, in fetch
+    raise ExchangeNotAvailable(details) from e
+ccxt.base.errors.ExchangeNotAvailable: hyperliquid POST https://api.hyperliquid.xyz/info
+2026-02-02 12:07:56 - ccxt.base.exchange - WARNING - hyperliquid requires to release all resources with an explicit call to the .close() coroutine. If you are using the exchange instance with async coroutines, add `await exchange.close()` to your code into a place when you're done with the exchange and don't need the exchange instance anymore (at the end of your async coroutine).
+2026-02-02 12:07:56 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 12:07:56 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 12:07:56 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 12:07:56 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 12:07:56 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 12:07:56 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 12:07:56 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 12:07:56 - data.trades - INFO - Shutting down trade manager
+2026-02-02 12:07:56 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 12:07:56 - data.database - INFO - Database connection closed
+2026-02-02 12:07:56 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 12:07:56 - asyncio - ERROR - Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x000002217F27A250>
+2026-02-02 12:15:29 - root - INFO - Logging system initialized
+2026-02-02 12:15:29 - root - INFO - Log level: INFO
+2026-02-02 12:15:29 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 12:15:29 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 12:15:29 - __main__ - INFO - Starting trading bot...
+2026-02-02 12:15:29 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 12:15:29 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 12:15:29 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 12:15:29 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 12:15:29 - data.trades - INFO - Initializing trade manager...
+2026-02-02 12:15:29 - data.trades - INFO - Trade manager initialized
+2026-02-02 12:15:29 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 12:15:29 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 12:15:29 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 12:15:29 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 12:15:29 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 12:15:29 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 12:15:29 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 12:15:29 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 12:15:29 - signals.generator - INFO - Signal generator initialized
+2026-02-02 12:15:29 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 12:15:29 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 12:15:29 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 12:15:29 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 12:15:29 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 12:15:29 - execution.exchange_wrapper - ERROR - Failed to initialize Hyperliquid SDK: Exchange.__init__() got an unexpected keyword argument 'wallet_address'
+2026-02-02 12:15:29 - __main__ - ERROR - Critical error in trading bot: Exchange.__init__() got an unexpected keyword argument 'wallet_address'
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 161, in run
+    await self.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 99, in initialize
+    await self.order_manager.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\order_manager.py", line 54, in initialize
+    wrapper = ExchangeWrapper(exchange_name, exchange_config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 53, in __init__
+    self._init_sdk()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 66, in _init_sdk
+    self.exchange = Exchange(
+                    ^^^^^^^^^
+TypeError: Exchange.__init__() got an unexpected keyword argument 'wallet_address'
+2026-02-02 12:15:29 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 12:15:29 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 12:15:29 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 12:15:29 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 12:15:29 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 12:15:29 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 12:15:29 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 12:15:29 - data.trades - INFO - Shutting down trade manager
+2026-02-02 12:15:29 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 12:15:29 - data.database - INFO - Database connection closed
+2026-02-02 12:15:29 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 12:15:34 - root - INFO - Logging system initialized
+2026-02-02 12:15:34 - root - INFO - Log level: INFO
+2026-02-02 12:15:34 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 12:15:34 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 12:15:34 - __main__ - INFO - Starting trading bot...
+2026-02-02 12:15:34 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 12:15:34 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 12:15:34 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 12:15:34 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 12:15:34 - data.trades - INFO - Initializing trade manager...
+2026-02-02 12:15:34 - data.trades - INFO - Trade manager initialized
+2026-02-02 12:15:34 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 12:15:34 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 12:15:34 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 12:15:34 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 12:15:34 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 12:15:34 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 12:15:34 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 12:15:34 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 12:15:34 - signals.generator - INFO - Signal generator initialized
+2026-02-02 12:15:34 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 12:15:34 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 12:15:34 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 12:15:34 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 12:15:34 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 12:15:34 - execution.exchange_wrapper - ERROR - Failed to initialize Hyperliquid SDK: Exchange.__init__() got an unexpected keyword argument 'wallet_address'
+2026-02-02 12:15:34 - __main__ - ERROR - Critical error in trading bot: Exchange.__init__() got an unexpected keyword argument 'wallet_address'
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 161, in run
+    await self.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 99, in initialize
+    await self.order_manager.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\order_manager.py", line 54, in initialize
+    wrapper = ExchangeWrapper(exchange_name, exchange_config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 53, in __init__
+    self._init_sdk()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 66, in _init_sdk
+    self.exchange = Exchange(
+                    ^^^^^^^^^
+TypeError: Exchange.__init__() got an unexpected keyword argument 'wallet_address'
+2026-02-02 12:15:34 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 12:15:34 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 12:15:34 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 12:15:34 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 12:15:34 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 12:15:34 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 12:15:34 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 12:15:34 - data.trades - INFO - Shutting down trade manager
+2026-02-02 12:15:34 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 12:15:34 - data.database - INFO - Database connection closed
+2026-02-02 12:15:34 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 12:22:14 - root - INFO - Logging system initialized
+2026-02-02 12:22:14 - root - INFO - Log level: INFO
+2026-02-02 12:22:14 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 12:22:14 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 12:22:14 - __main__ - INFO - Starting trading bot...
+2026-02-02 12:22:14 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 12:22:14 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 12:22:14 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 12:22:14 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 12:22:14 - data.trades - INFO - Initializing trade manager...
+2026-02-02 12:22:14 - data.trades - INFO - Trade manager initialized
+2026-02-02 12:22:14 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 12:22:14 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 12:22:14 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 12:22:14 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 12:22:14 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 12:22:14 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 12:22:14 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 12:22:14 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 12:22:14 - signals.generator - INFO - Signal generator initialized
+2026-02-02 12:22:14 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 12:22:14 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 12:22:14 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 12:22:14 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 12:22:14 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 12:22:14 - execution.exchange_wrapper - INFO - Hyperliquid SDK initialized (mainnet)
+2026-02-02 12:22:14 - execution.exchange_wrapper - INFO - Initializing Hyperliquid connection...
+2026-02-02 12:22:14 - execution.exchange_wrapper - ERROR - Failed to initialize connection: Info.user_state() takes 1 positional argument but 2 were given
+2026-02-02 12:22:14 - __main__ - ERROR - Critical error in trading bot: Info.user_state() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 161, in run
+    await self.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 99, in initialize
+    await self.order_manager.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\order_manager.py", line 55, in initialize
+    await wrapper.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 93, in initialize
+    balance = await self._fetch_balance_with_retry()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 117, in _fetch_balance_with_retry
+    user_state = self.info.user_state(wallet_address)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Info.user_state() takes 1 positional argument but 2 were given
+2026-02-02 12:22:14 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 12:22:14 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 12:22:14 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 12:22:14 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 12:22:14 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 12:22:14 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 12:22:14 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 12:22:14 - data.trades - INFO - Shutting down trade manager
+2026-02-02 12:22:14 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 12:22:14 - data.database - INFO - Database connection closed
+2026-02-02 12:22:14 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 12:23:05 - root - INFO - Logging system initialized
+2026-02-02 12:23:05 - root - INFO - Log level: INFO
+2026-02-02 12:23:05 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 12:23:05 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 12:23:05 - __main__ - INFO - Starting trading bot...
+2026-02-02 12:23:05 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 12:23:05 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 12:23:05 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 12:23:05 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 12:23:05 - data.trades - INFO - Initializing trade manager...
+2026-02-02 12:23:05 - data.trades - INFO - Trade manager initialized
+2026-02-02 12:23:05 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 12:23:05 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 12:23:05 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 12:23:05 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 12:23:05 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 12:23:05 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 12:23:05 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 12:23:05 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 12:23:05 - signals.generator - INFO - Signal generator initialized
+2026-02-02 12:23:05 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 12:23:05 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 12:23:05 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 12:23:05 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 12:23:05 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 12:23:05 - execution.exchange_wrapper - INFO - Hyperliquid SDK initialized (mainnet)
+2026-02-02 12:23:05 - execution.exchange_wrapper - INFO - Initializing Hyperliquid connection...
+2026-02-02 12:23:06 - httpx - INFO - HTTP Request: POST https://api.hyperliquid.xyz/info "HTTP/1.1 200 OK"
+2026-02-02 12:23:06 - execution.exchange_wrapper - ERROR - Failed to initialize connection: 'Result' object has no attribute 'status'
+2026-02-02 12:23:06 - __main__ - ERROR - Critical error in trading bot: 'Result' object has no attribute 'status'
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 161, in run
+    await self.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 99, in initialize
+    await self.order_manager.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\order_manager.py", line 55, in initialize
+    await wrapper.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 93, in initialize
+    balance = await self._fetch_balance_with_retry()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 120, in _fetch_balance_with_retry
+    if user_state.status == "error":
+       ^^^^^^^^^^^^^^^^^
+AttributeError: 'Result' object has no attribute 'status'
+2026-02-02 12:23:06 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 12:23:06 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 12:23:06 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 12:23:06 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 12:23:06 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 12:23:06 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 12:23:06 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 12:23:06 - data.trades - INFO - Shutting down trade manager
+2026-02-02 12:23:06 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 12:23:06 - data.database - INFO - Database connection closed
+2026-02-02 12:23:06 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 12:24:05 - root - INFO - Logging system initialized
+2026-02-02 12:24:05 - root - INFO - Log level: INFO
+2026-02-02 12:24:05 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 12:24:05 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 12:24:05 - __main__ - INFO - Starting trading bot...
+2026-02-02 12:24:05 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 12:24:05 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 12:24:05 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 12:24:05 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 12:24:05 - data.trades - INFO - Initializing trade manager...
+2026-02-02 12:24:05 - data.trades - INFO - Trade manager initialized
+2026-02-02 12:24:05 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 12:24:05 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 12:24:05 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 12:24:05 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 12:24:05 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 12:24:05 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 12:24:05 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 12:24:05 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 12:24:05 - signals.generator - INFO - Signal generator initialized
+2026-02-02 12:24:05 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 12:24:05 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 12:24:05 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 12:24:05 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 12:24:05 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 12:24:05 - execution.exchange_wrapper - INFO - Hyperliquid SDK initialized (mainnet)
+2026-02-02 12:24:05 - execution.exchange_wrapper - INFO - Initializing Hyperliquid connection...
+2026-02-02 12:24:05 - httpx - INFO - HTTP Request: POST https://api.hyperliquid.xyz/info "HTTP/1.1 200 OK"
+2026-02-02 12:24:05 - execution.exchange_wrapper - ERROR - Failed to initialize connection: Result.ok() missing 1 required positional argument: 'value'
+2026-02-02 12:24:05 - __main__ - ERROR - Critical error in trading bot: Result.ok() missing 1 required positional argument: 'value'
+Traceback (most recent call last):
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 161, in run
+    await self.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\main.py", line 99, in initialize
+    await self.order_manager.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\order_manager.py", line 55, in initialize
+    await wrapper.initialize()
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 93, in initialize
+    balance = await self._fetch_balance_with_retry()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NAJIB\Downloads\DayTrader\trading_bot\execution\exchange_wrapper.py", line 124, in _fetch_balance_with_retry
+    data = result.ok()
+           ^^^^^^^^^^^
+TypeError: Result.ok() missing 1 required positional argument: 'value'
+2026-02-02 12:24:05 - __main__ - INFO - Shutting down trading bot...
+2026-02-02 12:24:05 - execution.order_manager - INFO - Shutting down order manager
+2026-02-02 12:24:05 - execution.order_manager - INFO - Order manager shutdown complete
+2026-02-02 12:24:05 - risk.risk_manager - INFO - Shutting down risk manager
+2026-02-02 12:24:05 - signals.generator - INFO - Shutting down signal generator
+2026-02-02 12:24:05 - data.exchange_data - INFO - Shutting down exchange data manager
+2026-02-02 12:24:05 - data.ohlcv - INFO - Shutting down OHLCV manager
+2026-02-02 12:24:05 - data.trades - INFO - Shutting down trade manager
+2026-02-02 12:24:05 - data.orderbook - INFO - Shutting down order book manager
+2026-02-02 12:24:05 - data.database - INFO - Database connection closed
+2026-02-02 12:24:05 - __main__ - INFO - Trading bot shutdown complete
+2026-02-02 12:25:15 - root - INFO - Logging system initialized
+2026-02-02 12:25:15 - root - INFO - Log level: INFO
+2026-02-02 12:25:15 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 12:25:15 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 12:25:15 - __main__ - INFO - Starting trading bot...
+2026-02-02 12:25:15 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 12:25:15 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 12:25:15 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 12:25:15 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 12:25:15 - data.trades - INFO - Initializing trade manager...
+2026-02-02 12:25:15 - data.trades - INFO - Trade manager initialized
+2026-02-02 12:25:15 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 12:25:15 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 12:25:15 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 12:25:15 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 12:25:15 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 12:25:15 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 12:25:15 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 12:25:15 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 12:25:15 - signals.generator - INFO - Signal generator initialized
+2026-02-02 12:25:15 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 12:25:15 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 12:25:15 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 12:25:15 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 12:25:15 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 12:25:15 - execution.exchange_wrapper - INFO - Hyperliquid SDK initialized (mainnet)
+2026-02-02 12:25:15 - execution.exchange_wrapper - INFO - Initializing Hyperliquid connection...
+2026-02-02 12:25:15 - httpx - INFO - HTTP Request: POST https://api.hyperliquid.xyz/info "HTTP/1.1 200 OK"
+2026-02-02 12:25:15 - execution.exchange_wrapper - INFO -   Wallet: 0x3478a2B3...
+2026-02-02 12:25:15 - execution.exchange_wrapper - INFO -   Account balance: $40.25
+2026-02-02 12:25:16 - httpx - INFO - HTTP Request: POST https://api.hyperliquid.xyz/info "HTTP/1.1 200 OK"
+2026-02-02 12:25:16 - execution.position_tracker - INFO - Initializing position tracker...
+2026-02-02 12:25:16 - execution.position_tracker - INFO - Position tracker initialized
+2026-02-02 12:25:16 - execution.order_manager - INFO - Order manager initialized
+2026-02-02 12:25:16 - __main__ - INFO - All components initialized successfully
+2026-02-02 12:25:16 - __main__ - INFO - Starting data collection...
+2026-02-02 12:25:16 - __main__ - INFO - Starting trading loop...
+2026-02-02 12:25:16 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:16 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:16 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:16 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:16 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:16 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:16 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:16 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:16 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:16 - data.orderbook - INFO - Starting order book data collection...
+2026-02-02 12:25:16 - data.trades - INFO - Starting trade data collection...
+2026-02-02 12:25:16 - data.ohlcv - INFO - Starting OHLCV data collection...
+2026-02-02 12:25:16 - data.exchange_data - INFO - Starting exchange data collection...
+2026-02-02 12:25:16 - data.orderbook - INFO - Starting order book collection for hyperliquid
+2026-02-02 12:25:16 - data.trades - INFO - Starting trade collection for hyperliquid
+2026-02-02 12:25:16 - data.ohlcv - INFO - Starting OHLCV collection for hyperliquid
+2026-02-02 12:25:16 - data.exchange_data - INFO - Starting funding rate collection
+2026-02-02 12:25:16 - data.exchange_data - INFO - Starting open interest collection
+2026-02-02 12:25:16 - data.exchange_data - INFO - Starting liquidation collection
+2026-02-02 12:25:16 - data.exchange_data - INFO - Starting mark price collection
+2026-02-02 12:25:16 - data.database - ERROR - Database query failed: cannot commit - no transaction is active
+2026-02-02 12:25:16 - data.database - ERROR - Database query failed: cannot commit - no transaction is active
+2026-02-02 12:25:16 - data.database - ERROR - Failed to store exchange data: cannot commit - no transaction is active
+2026-02-02 12:25:16 - data.database - ERROR - Failed to store exchange data: cannot commit - no transaction is active
+2026-02-02 12:25:32 - root - INFO - Logging system initialized
+2026-02-02 12:25:32 - root - INFO - Log level: INFO
+2026-02-02 12:25:32 - root - INFO - Log file: logs/trading_bot.log
+2026-02-02 12:25:32 - __main__ - INFO - Configuration loaded from config.yaml
+2026-02-02 12:25:32 - __main__ - INFO - Starting trading bot...
+2026-02-02 12:25:32 - __main__ - INFO - Initializing trading bot components...
+2026-02-02 12:25:32 - data.database - INFO - Database initialized at trading_bot.db
+2026-02-02 12:25:32 - data.orderbook - INFO - Initializing order book manager...
+2026-02-02 12:25:32 - data.orderbook - INFO - Order book manager initialized
+2026-02-02 12:25:32 - data.trades - INFO - Initializing trade manager...
+2026-02-02 12:25:32 - data.trades - INFO - Trade manager initialized
+2026-02-02 12:25:32 - data.ohlcv - INFO - Initializing OHLCV manager...
+2026-02-02 12:25:32 - data.ohlcv - INFO - OHLCV manager initialized
+2026-02-02 12:25:32 - data.exchange_data - INFO - Initializing exchange data manager...
+2026-02-02 12:25:32 - data.exchange_data - INFO - Exchange data manager initialized
+2026-02-02 12:25:32 - signals.generator - INFO - Initializing signal generator...
+2026-02-02 12:25:32 - signals.structure - INFO - Initializing structure analyzer
+2026-02-02 12:25:32 - signals.volume - INFO - Initializing volume analyzer
+2026-02-02 12:25:32 - signals.orderbook - INFO - Initializing order book analyzer
+2026-02-02 12:25:32 - signals.generator - INFO - Signal generator initialized
+2026-02-02 12:25:32 - risk.risk_manager - INFO - Initializing risk manager...
+2026-02-02 12:25:32 - risk.risk_manager - INFO - Risk per trade: 1.0%
+2026-02-02 12:25:32 - risk.risk_manager - INFO - Max open positions: 3
+2026-02-02 12:25:32 - risk.risk_manager - INFO - Max daily loss: 5.0%
+2026-02-02 12:25:32 - execution.order_manager - INFO - Initializing order manager...
+2026-02-02 12:25:32 - execution.exchange_wrapper - INFO - Hyperliquid SDK initialized (mainnet)
+2026-02-02 12:25:32 - execution.exchange_wrapper - INFO - Initializing Hyperliquid connection...
+2026-02-02 12:25:33 - httpx - INFO - HTTP Request: POST https://api.hyperliquid.xyz/info "HTTP/1.1 200 OK"
+2026-02-02 12:25:33 - execution.exchange_wrapper - INFO - [OK] Connected to Hyperliquid mainnet
+2026-02-02 12:25:33 - execution.exchange_wrapper - INFO -   Wallet: 0x3478a2B3...
+2026-02-02 12:25:33 - execution.exchange_wrapper - INFO -   Account balance: $40.25
+2026-02-02 12:25:33 - httpx - INFO - HTTP Request: POST https://api.hyperliquid.xyz/info "HTTP/1.1 200 OK"
+2026-02-02 12:25:34 - execution.exchange_wrapper - INFO - [OK] Loaded 3 trading pairs
+2026-02-02 12:25:34 - execution.position_tracker - INFO - Initializing position tracker...
+2026-02-02 12:25:34 - execution.position_tracker - INFO - Position tracker initialized
+2026-02-02 12:25:34 - execution.order_manager - INFO - Order manager initialized
+2026-02-02 12:25:34 - __main__ - INFO - All components initialized successfully
+2026-02-02 12:25:34 - __main__ - INFO - Starting data collection...
+2026-02-02 12:25:34 - __main__ - INFO - Starting trading loop...
+2026-02-02 12:25:34 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:34 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:34 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:34 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:34 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:34 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:34 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:34 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:34 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:34 - data.orderbook - INFO - Starting order book data collection...
+2026-02-02 12:25:34 - data.trades - INFO - Starting trade data collection...
+2026-02-02 12:25:34 - data.ohlcv - INFO - Starting OHLCV data collection...
+2026-02-02 12:25:34 - data.exchange_data - INFO - Starting exchange data collection...
+2026-02-02 12:25:34 - data.orderbook - INFO - Starting order book collection for hyperliquid
+2026-02-02 12:25:34 - data.trades - INFO - Starting trade collection for hyperliquid
+2026-02-02 12:25:34 - data.ohlcv - INFO - Starting OHLCV collection for hyperliquid
+2026-02-02 12:25:34 - data.exchange_data - INFO - Starting funding rate collection
+2026-02-02 12:25:34 - data.exchange_data - INFO - Starting open interest collection
+2026-02-02 12:25:34 - data.exchange_data - INFO - Starting liquidation collection
+2026-02-02 12:25:34 - data.exchange_data - INFO - Starting mark price collection
+2026-02-02 12:25:35 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:35 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:35 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:35 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:35 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:35 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:35 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:35 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
+2026-02-02 12:25:35 - data.database - ERROR - Failed to get OHLCV bars: BaseEventLoop.run_in_executor() got an unexpected keyword argument 'fetch'
