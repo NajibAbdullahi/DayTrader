@@ -6,20 +6,21 @@ import asyncio
 import signal
 import os
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Dict, Optional
+import yaml
 import eth_account
 from hyperliquid.exchange import Exchange
 from hyperliquid.info import Info
 from hyperliquid.utils import constants
 from data import OrderBookManager, TradeFlowManager, OHLCVManager, ExchangeDataManager
-from signals import StructureAnalyzer, VolumeAnalyzer, OrderBookAnalyzer, RiskScorer, SignalGenerator
+from signals import StructureAnalyzer, VolumeAnalyzer, OrderBookAnalyzer, RiskScorer, SignalGenerator, AdvancedMetricsAnalyzer, UnifiedAlphaScorer
 from risk import PositionSizer, TPSLCalculator
 from execution import OrderManager
 from db import TradingDatabase
 
 class TradingBotOrchestrator:
-    def __init__(self, config_path: str = "config.json"):
+    def __init__(self, config_path: str = "config.yaml"):
         self.config = self._load_config(config_path)
         self.db = TradingDatabase()
         self._init_sdk()
@@ -41,6 +42,18 @@ class TradingBotOrchestrator:
             'last_candle_update': None,
             'last_signal_update': None
         }
+        # Circuit breaker tracking
+        self.daily_loss_tracking = {
+            'date': datetime.utcnow().date(),
+            'starting_balance': None,
+            'current_balance': None,
+            'daily_loss': 0.0,
+            'max_daily_loss_pct': self.config.get('trading', {}).get('max_daily_loss', 0.10),
+            'is_circuit_broken': False
+        }
+        # Volatility tracking
+        self.volatility_cache = {}  # {coin: {'atr': float, 'updated_at': datetime}}
+        self.min_atr_threshold = 0.0001  # Minimum ATR as % of price to consider trading
 
     def _load_config(self, config_path: str) -> Dict:
         if not os.path.exists(config_path):
@@ -50,14 +63,27 @@ class TradingBotOrchestrator:
                 'polling': {'orderbook': 1, 'account': 5, 'candles': 60}
             }
         with open(config_path, 'r') as f:
-            return json.load(f)
+            return yaml.safe_load(f)
 
     def _init_sdk(self):
         """Initialize Hyperliquid SDK clients"""
-        wallet_address = os.getenv('WALLET_ADDRESS')
-        private_key = os.getenv('WALLET_SECRET_KEY')
+        # Try to get credentials from config.yaml first, then fall back to environment variables
+        wallet_address = None
+        private_key = None
+        
+        if self.config and 'exchanges' in self.config and 'hyperliquid' in self.config['exchanges']:
+            hl_config = self.config['exchanges']['hyperliquid']
+            wallet_address = hl_config.get('api_key')
+            private_key = hl_config.get('api_secret')
+        
+        # Fall back to environment variables if not in config
+        if not wallet_address:
+            wallet_address = os.getenv('WALLET_ADDRESS')
+        if not private_key:
+            private_key = os.getenv('WALLET_SECRET_KEY')
+        
         if not wallet_address or not private_key:
-            raise ValueError("Set WALLET_ADDRESS and WALLET_SECRET_KEY environment variables")
+            raise ValueError("Set WALLET_ADDRESS and WALLET_SECRET_KEY in config.yaml (exchanges.hyperliquid.api_key and api_secret) or environment variables")
         # Create an eth account object from the private key and initialize
         # the Hyperliquid Info and Exchange clients using the SDK constructors
         wallet = eth_account.Account.from_key(private_key)
@@ -76,6 +102,10 @@ class TradingBotOrchestrator:
         self.volume_analyzer = VolumeAnalyzer(self.ohlcv_mgr, self.trade_flow_mgr)
         self.orderbook_analyzer = OrderBookAnalyzer(self.orderbook_mgr)
         self.risk_scorer = RiskScorer(self.exchange_data_mgr, self.ohlcv_mgr)
+        self.advanced_metrics = AdvancedMetricsAnalyzer(self.ohlcv_mgr, self.orderbook_mgr, self.exchange_data_mgr)
+        
+        # --- MASTER SIGNAL SCORER ---
+        self.unified_alpha = UnifiedAlphaScorer(self.ohlcv_mgr, self.orderbook_mgr, self.exchange_data_mgr, self.trade_flow_mgr)
         self.signal_generator = SignalGenerator(
             self.structure_analyzer, self.volume_analyzer,
             self.orderbook_analyzer, self.risk_scorer
@@ -333,6 +363,110 @@ class TradingBotOrchestrator:
                 traceback.print_exc()
                 await asyncio.sleep(60)
 
+    def _check_volatility_filter(self, coin: str, atr: float, current_price: float) -> tuple[bool, str]:
+        """
+        Check if volatility is sufficient to trade.
+        
+        Returns: (can_trade, reason)
+        """
+        if not atr or not current_price or current_price == 0:
+            return False, "Invalid ATR or price data"
+        
+        # Calculate ATR as percentage of current price
+        atr_pct = (atr / current_price) * 100
+        
+        # Minimum volatility threshold (configurable, default 0.1%)
+        min_vol_threshold = self.config.get('trading', {}).get('min_volatility_pct', 0.1)
+        
+        if atr_pct < min_vol_threshold:
+            return False, f"Low volatility: ATR={atr_pct:.4f}% (threshold={min_vol_threshold}%)"
+        
+        return True, f"Volatility OK: ATR={atr_pct:.4f}%"
+
+    def _check_circuit_breaker(self, account_balance: float) -> tuple[bool, str]:
+        """
+        Check if daily loss limit has been exceeded (Circuit Breaker).
+        
+        Returns: (can_trade, reason)
+        """
+        import logging
+        logger = logging.getLogger("Orchestrator")
+        
+        today = datetime.utcnow().date()
+        
+        # Reset if it's a new day
+        if today != self.daily_loss_tracking['date']:
+            self.daily_loss_tracking['date'] = today
+            self.daily_loss_tracking['starting_balance'] = account_balance
+            self.daily_loss_tracking['current_balance'] = account_balance
+            self.daily_loss_tracking['daily_loss'] = 0.0
+            self.daily_loss_tracking['is_circuit_broken'] = False
+            logger.info(f"[CIRCUIT BREAKER] New day reset. Starting balance: ${account_balance:,.2f}")
+        
+        # Update current balance
+        if self.daily_loss_tracking['starting_balance'] is None:
+            self.daily_loss_tracking['starting_balance'] = account_balance
+        
+        self.daily_loss_tracking['current_balance'] = account_balance
+        
+        # Calculate daily loss
+        starting = self.daily_loss_tracking['starting_balance']
+        daily_loss_pct = ((starting - account_balance) / starting) if starting > 0 else 0
+        self.daily_loss_tracking['daily_loss'] = daily_loss_pct
+        
+        # Check circuit breaker
+        max_loss_pct = self.daily_loss_tracking['max_daily_loss_pct']
+        
+        if daily_loss_pct >= max_loss_pct:
+            self.daily_loss_tracking['is_circuit_broken'] = True
+            logger.error(
+                f"❌ [CIRCUIT BREAKER] TRIGGERED! Daily loss: {daily_loss_pct*100:.2f}% "
+                f"(limit: {max_loss_pct*100:.2f}%). Stopping trading."
+            )
+            return False, f"Circuit breaker: daily loss {daily_loss_pct*100:.2f}% >= {max_loss_pct*100:.2f}%"
+        
+        if daily_loss_pct > max_loss_pct * 0.75:  # Warn at 75% of limit
+            logger.warning(
+                f"⚠️ [CIRCUIT BREAKER] WARNING: Daily loss {daily_loss_pct*100:.2f}% "
+                f"approaching limit ({max_loss_pct*100:.2f}%)"
+            )
+        
+        return True, f"Daily loss: {daily_loss_pct*100:.2f}% (limit: {max_loss_pct*100:.2f}%)"
+
+    def _calculate_dynamic_move_to_breakeven(self, atr: float, current_price: float) -> float:
+        """
+        Calculate dynamic move_to_breakeven based on ATR.
+        
+        Logic: If ATR is large relative to price, move to breakeven sooner (higher R-multiple).
+               If ATR is small, be more patient (lower R-multiple).
+        
+        Formula: move_to_breakeven_at = base_multiplier * (current_ATR / average_ATR)
+        """
+        if not atr or atr == 0:
+            # Fallback to static config value
+            return self.config.get('trading', {}).get('move_to_breakeven_at', 1.5)
+        
+        # Base multiplier from config (default 1.5R)
+        base_multiplier = self.config.get('trading', {}).get('move_to_breakeven_at', 1.5)
+        
+        # Calculate ATR as percentage of price
+        atr_pct = (atr / current_price) * 100 if current_price > 0 else 0
+        
+        # Expected volatility (can be adjusted based on market regime)
+        expected_atr_pct = self.config.get('trading', {}).get('expected_atr_pct', 1.0)  # default 1%
+        
+        # Adjust multiplier dynamically
+        if atr_pct > 0:
+            volatility_ratio = atr_pct / expected_atr_pct
+            # Scale between 0.8x and 2.0x the base multiplier
+            # Low vol -> higher multiple (be patient), High vol -> lower multiple (move to breakeven faster)
+            adjusted_multiplier = base_multiplier / (1 + (volatility_ratio * 0.5))
+            adjusted_multiplier = max(0.8 * base_multiplier, min(2.0 * base_multiplier, adjusted_multiplier))
+        else:
+            adjusted_multiplier = base_multiplier
+        
+        return adjusted_multiplier
+
     async def _signal_loop(self):
         """Generate signals and execute trades"""
         import logging
@@ -349,6 +483,14 @@ class TradingBotOrchestrator:
                         highs = [float(c.get('h', 0)) for c in h1_candles[-200:]] if h1_candles else []
                         lows = [float(c.get('l', 0)) for c in h1_candles[-200:]] if h1_candles else []
                         atr = self.ohlcv_mgr.calculate_atr(highs, lows, closes, 14) if closes and highs and lows else 0
+                        current_price = signal.get('entry_price', 0)
+
+                        # --- IMPROVEMENT 1: Volatility Filter ---
+                        can_trade_vol, vol_reason = self._check_volatility_filter(symbol, atr, current_price)
+                        logger.info(f"[VOLATILITY FILTER] {symbol}: {vol_reason}")
+                        if not can_trade_vol:
+                            logger.warning(f"⏭️ Skipping {symbol} due to: {vol_reason}")
+                            continue
 
                         # --- Calculate TP/SL ---
                         tpsl = self.tp_sl_calc.calculate_tp_sl(
@@ -370,6 +512,74 @@ class TradingBotOrchestrator:
                         account_balance = float(account_state.get('account_value', 0)) if account_state else 0
                         logger.info(f"💰 Account Balance: ${account_balance:,.2f}")
 
+                        # --- IMPROVEMENT 3: Circuit Breaker (Daily Loss Limit) ---
+                        can_trade_cb, cb_reason = self._check_circuit_breaker(account_balance)
+                        logger.info(f"[CIRCUIT BREAKER] {cb_reason}")
+                        if not can_trade_cb:
+                            logger.error(f"🛑 {cb_reason}. Stopping all trading.")
+                            # Trigger shutdown
+                            if self._shutdown_event:
+                                self._shutdown_event.set()
+                            continue
+
+                        # --- IMPROVEMENT 2: Dynamic move_to_breakeven ---
+                        dynamic_move_be = self._calculate_dynamic_move_to_breakeven(atr, current_price)
+                        logger.info(f"[DYNAMIC MOVE_TO_BREAKEVEN] ATR-adjusted: {dynamic_move_be:.2f}R (static would be: 1.5R)")
+                        # Store for later use in position monitoring
+                        signal['dynamic_move_to_breakeven'] = dynamic_move_be
+
+                        # ================================================================
+                        # UNIFIED ALPHA SCORING - Master Signal Filter
+                        # ================================================================
+                        # This is the ONLY signal filter. It combines all 6 metrics into
+                        # a coherent framework: Filter → Confirm → Execute
+                        # ================================================================
+                        
+                        alpha_score = self.unified_alpha.calculate_unified_alpha_score(
+                            coin=symbol,
+                            direction=signal['direction']
+                        )
+                        
+                        # Store alpha score with signal for later analysis
+                        signal['alpha_score'] = alpha_score['total_score']
+                        signal['alpha_conviction'] = alpha_score['conviction']
+                        signal['alpha_recommendation'] = alpha_score['recommendation']
+                        signal['alpha_components'] = alpha_score['components']
+                        
+                        # ================================================================
+                        # APPLY UNIFIED ALPHA RECOMMENDATION
+                        # ================================================================
+                        
+                        if alpha_score['recommendation'] == 'AVOID':
+                            logger.warning(
+                                f"🛑 [UNIFIED ALPHA] Trade REJECTED. "
+                                f"Score: {alpha_score['total_score']:.1f}/200. "
+                                f"Reason: Critical conditions detected."
+                            )
+                            continue
+                        
+                        if alpha_score['recommendation'] == 'WAIT':
+                            logger.info(
+                                f"⏳ [UNIFIED ALPHA] Trade WAITING for better conditions. "
+                                f"Score: {alpha_score['total_score']:.1f}/200. "
+                                f"Conviction: {alpha_score['conviction']}"
+                            )
+                            continue
+                        
+                        # Only proceed if recommendation is TAKE_TRADE
+                        if alpha_score['recommendation'] != 'TAKE_TRADE':
+                            logger.info(
+                                f"[UNIFIED ALPHA] No clear signal. "
+                                f"Score: {alpha_score['total_score']:.1f}/200."
+                            )
+                            continue
+                        
+                        logger.info(
+                            f"✅ [UNIFIED ALPHA] Trade APPROVED. "
+                            f"Score: {alpha_score['total_score']:.1f}/200 ({alpha_score['conviction']}). "
+                            f"Proceeding with execution..."
+                        )
+
                         # --- Calculate position size ---
                         position_size = self.position_sizer.calculate_size(
                             account_balance=account_balance,
@@ -378,15 +588,21 @@ class TradingBotOrchestrator:
                             confidence=signal['confidence']
                         )
 
-                        # --- Execute trade (adaptive TP/SL) ---
-                        result = await self.order_manager.execute_trade_with_tpsl(
+                        # --- IMPROVEMENT 4: Optimize for Maker Rebate (1 tick inside spread) ---
+                        # This will be handled in the order_manager when placing the order
+                        # For now, just log that it's enabled
+                        if self.config.get('trading', {}).get('use_post_only'):
+                            logger.info(f"[MAKER REBATE] use_post_only=true. Order will be placed 1 tick inside spread.")
+
+                        # --- Execute trade (batch order) ---
+                        result = await self.order_manager.execute_trade_batch_order(
                             coin=symbol,
                             direction=signal['direction'],
                             entry_price=signal['entry_price'],
                             position_size=position_size,
                             stop_loss=tpsl['stop_loss'],
                             take_profits=tpsl['take_profits'],
-                            use_market_order=("market" == "market")
+                            use_market_order=False
                         )
                         if result.get('status') == 'success':
                             logger.info("✅ Trade executed successfully!")

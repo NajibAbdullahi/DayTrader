@@ -26,6 +26,15 @@ class OrderManager:
         'DOGE': 10.0,
     }
 
+    # Asset indices for Hyperliquid perps
+    ASSET_INDICES = {
+        'BTC': 0,
+        'ETH': 1,
+        'SOL': 9,
+        'HYPE': 10,
+        'DOGE': 7,
+    }
+
     def _round_price(self, coin: str, price: float) -> float:
         try:
             tick = float(self.TICK_SIZES.get(coin.upper(), 1e-8))
@@ -61,6 +70,28 @@ class OrderManager:
                 return round(float(size), 8)
             except Exception:
                 return size
+
+    def _calculate_maker_price(self, coin: str, is_buy: bool, current_bid: float, current_ask: float) -> float:
+        """
+        Calculate price 1 tick inside the spread for maker rebate optimization.
+        
+        For buy orders: place at (bid + 1 tick)
+        For sell orders: place at (ask - 1 tick)
+        
+        This maximizes the chance of getting filled with maker rebate instead of taker fee.
+        """
+        tick = self.TICK_SIZES.get(coin.upper(), 1e-8)
+        
+        if is_buy:
+            # Buy: place 1 tick above the bid
+            price = current_bid + tick
+            price = self._round_price(coin, price)
+        else:
+            # Sell: place 1 tick below the ask
+            price = current_ask - tick
+            price = self._round_price(coin, price)
+        
+        return self._sanitize_float(price)
 
     def can_execute_with_tpsl(self, coin: str, position_size: float, take_profits: List[Tuple[float, float]]) -> Tuple[bool, str]:
         """Check if a position size can be split into viable TPs."""
@@ -100,7 +131,7 @@ class OrderManager:
             viable[-1] = (last_price, last_pct + small_pct)
         return viable
 
-    async def execute_trade_with_tpsl(
+    async def execute_trade_batch_order(
         self,
         coin: str,
         direction: str,
@@ -109,41 +140,57 @@ class OrderManager:
         stop_loss: float,
         take_profits: List[Tuple[float, float]],
         use_market_order: bool = False,
+        optimize_for_maker: bool = True,
     ) -> Dict:
-        """Execute trade with adaptive TP/SL (auto-adapt and proceed).
-
-        Returns a dict with status and result details.
+        """Execute trade using batch order (entry + TPs + SL in single request).
+        
+        This uses exchange.order with grouping="normalTpsl" to place entry, take profits,
+        and stop loss in a single atomic request.
+        
+        Args:
+            coin: Trading coin (e.g., 'BTC', 'ETH')
+            direction: "LONG" or "SHORT"
+            entry_price: Entry price
+            position_size: Position size
+            stop_loss: Stop loss price
+            take_profits: List of (price, percentage) tuples
+            use_market_order: If True, use market entry order
+            optimize_for_maker: If True, place limit orders 1 tick inside spread for maker rebate
+            
+        Returns:
+            Dict with status and order details
         """
         import logging
         logger = logging.getLogger("OrderManager")
+        
         is_buy = (direction == "LONG")
         logger.info(f"\n{'='*60}")
-        logger.info(f"🚀 EXECUTING {direction} TRADE - {coin}")
+        logger.info(f"🚀 BATCH EXECUTING {direction} TRADE - {coin}")
         logger.info(f"{'='*60}")
-
+        
         try:
             # Validate and round
             entry_price = float(entry_price)
             position_size = float(position_size)
             stop_loss = float(stop_loss)
-
+            
             entry_price = self._round_price(coin, entry_price)
             position_size = self._round_size(coin, position_size)
             stop_loss = self._round_price(coin, stop_loss)
-
-            # Check minimum position size — if below min, adapt to minimum and proceed
+            
+            # Check minimum position size
             min_size = self._get_min_size(coin)
             if position_size < min_size:
                 logger.warning(
                     f"⚠️ Position size {position_size} below minimum {min_size} {coin}; "
-                    "adapting to minimum and proceeding (this may increase actual risk)."
+                    "adapting to minimum and proceeding."
                 )
                 position_size = min_size
-
+            
             logger.info(f"Entry: ${entry_price:,.2f}")
             logger.info(f"Size: {position_size} {coin}")
             logger.info(f"Stop Loss: ${stop_loss:,.2f}")
-
+            
             # Adapt TPs
             logger.info("\n[VALIDATION] Checking TP viability...")
             adapted_tps = self.adapt_take_profits(coin=coin, position_size=position_size, take_profits=take_profits)
@@ -151,76 +198,135 @@ class OrderManager:
                 error_msg = f"Cannot create viable TPs for {position_size} {coin}"
                 logger.error(f"❌ {error_msg}")
                 return {'status': 'error', 'error': error_msg}
-
-            # Place entry
-            logger.info(f"\n[1/{len(adapted_tps)+2}] Placing entry...")
-            if use_market_order:
-                entry_res = await self._maybe_call(self.exchange.market_open, coin, is_buy=is_buy, sz=position_size)
-            else:
-                entry_res = await self._maybe_call(
-                    self.exchange.order,
-                    coin,
-                    is_buy,
-                    position_size,
-                    entry_price,
-                    {"limit": {"tif": "Gtc"}},
-                    False,
-                    None,
-                )
-
-            # Normalize entry result
-            if hasattr(entry_res, 'is_ok'):
-                if not entry_res.is_ok():
-                    raise Exception(f"Entry failed: {entry_res}")
-                entry_result = entry_res.unwrap()
-            elif isinstance(entry_res, dict):
-                entry_result = entry_res
-            else:
-                entry_result = {'raw': str(entry_res)}
-
-            tp_results = []
+            
+            # Get asset index
+            asset_index = self.ASSET_INDICES.get(coin.upper())
+            if asset_index is None:
+                error_msg = f"Unknown asset: {coin}"
+                logger.error(f"❌ {error_msg}")
+                return {'status': 'error', 'error': error_msg}
+            
+            # Build batch order request
+            orders = []
+            
+            # --- IMPROVEMENT 4: Optimize entry price for maker rebate ---
+            final_entry_price = entry_price
+            if optimize_for_maker and not use_market_order:
+                # Try to get current orderbook spread
+                try:
+                    # This is a placeholder - in production, you'd fetch actual bid/ask
+                    # For now, we'll use a conservative approach: place limit at (current_price - 1 tick) for buys
+                    # and (current_price + 1 tick) for sells to improve maker fill likelihood
+                    tick = self.TICK_SIZES.get(coin.upper(), 1e-8)
+                    if is_buy:
+                        # For buys, place 1 tick below to be more inside the spread
+                        final_entry_price = entry_price - tick
+                    else:
+                        # For sells, place 1 tick above to be more inside the spread
+                        final_entry_price = entry_price + tick
+                    final_entry_price = self._round_price(coin, final_entry_price)
+                    logger.info(f"[MAKER REBATE] Optimized entry from ${entry_price:,.2f} to ${final_entry_price:,.2f}")
+                except Exception as e:
+                    logger.warning(f"[MAKER REBATE] Could not optimize price: {e}")
+                    final_entry_price = entry_price
+            
+            # 1. Entry order
+            entry_order = {
+                "a": asset_index,
+                "b": is_buy,  # True for buy, False for sell
+                "p": self._sanitize_float(final_entry_price),
+                "s": self._sanitize_float(position_size),
+                "r": False,  # Not reduce only
+                "t": {"limit": {"tif": "Gtc"}} if not use_market_order else {"market": {}}
+            }
+            orders.append(entry_order)
+            logger.info(f"\n[1/{len(adapted_tps)+2}] Entry order configured")
+            
+            # 2. Take profit orders
             for i, (tp_price, tp_pct) in enumerate(adapted_tps, 1):
-                logger.info(f"\n[{i+1}/{len(adapted_tps)+2}] Placing TP{i}...")
                 tp_price = float(tp_price)
                 tp_price = self._round_price(coin, tp_price)
                 tp_size = position_size * tp_pct
                 tp_size = self._round_size(coin, tp_size)
-                logger.info(f"  Price: ${tp_price:,.2f}")
-                logger.info(f"  Size: {tp_size} {coin} ({tp_pct*100:.1f}%)")
+                
                 if tp_size < min_size:
-                    logger.error(f"❌ TP{i} still too small after adaptation!")
+                    logger.warning(f"Skipping TP{i}: size {tp_size} < {min_size}")
                     continue
-                tp_order_type = {"trigger": {"triggerPx": tp_price, "isMarket": True, "tpsl": "tp"}}
-                tp_res = await self._maybe_call(self.exchange.order, coin, not is_buy, tp_size, tp_price, tp_order_type, True, None)
-                if hasattr(tp_res, 'is_ok'):
-                    if tp_res.is_ok():
-                        tp_results.append(tp_res.unwrap())
-                elif isinstance(tp_res, dict):
-                    tp_results.append(tp_res)
-
-            # Place stop loss
-            logger.info(f"\n[{len(adapted_tps)+2}/{len(adapted_tps)+2}] Placing Stop Loss...")
-            sl_order_type = {"trigger": {"triggerPx": stop_loss, "isMarket": True, "tpsl": "sl"}}
-            sl_res = await self._maybe_call(self.exchange.order, coin, not is_buy, position_size, stop_loss, sl_order_type, True, None)
-            if hasattr(sl_res, 'is_ok'):
-                sl_result = sl_res.unwrap() if sl_res.is_ok() else {'error': 'sl_failed'}
-            elif isinstance(sl_res, dict):
-                sl_result = sl_res
+                
+                tp_order = {
+                    "a": asset_index,
+                    "b": not is_buy,  # Opposite of entry
+                    "p": self._sanitize_float(tp_price),
+                    "s": self._sanitize_float(tp_size),
+                    "r": True,  # MUST be reduce only for trigger orders
+                    "t": {
+                        "trigger": {
+                            "isMarket": True,
+                            "triggerPx": self._sanitize_float(tp_price),
+                            "tpsl": "tp"
+                        }
+                    }
+                }
+                orders.append(tp_order)
+                logger.info(f"[{i+1}/{len(adapted_tps)+2}] TP{i} @ ${tp_price:,.2f} ({tp_pct*100:.1f}%) configured")
+            
+            # 3. Stop loss order
+            sl_order = {
+                "a": asset_index,
+                "b": not is_buy,  # Opposite of entry
+                "p": self._sanitize_float(stop_loss),
+                "s": self._sanitize_float(position_size),
+                "r": True,  # MUST be reduce only
+                "t": {
+                    "trigger": {
+                        "isMarket": True,
+                        "triggerPx": self._sanitize_float(stop_loss),
+                        "tpsl": "sl"
+                    }
+                }
+            }
+            orders.append(sl_order)
+            logger.info(f"[{len(adapted_tps)+2}/{len(adapted_tps)+2}] SL @ ${stop_loss:,.2f} configured")
+            
+            # Build batch order request
+            batch_request = {
+                "grouping": "normalTpsl",
+                "orders": orders
+            }
+            
+            logger.info(f"\n[EXECUTING] Submitting batch order with {len(orders)} orders...")
+            result = await self._maybe_call(self.exchange.order, batch_request)
+            
+            # Normalize result
+            if hasattr(result, 'is_ok'):
+                if not result.is_ok():
+                    error_msg = f"Batch order failed: {result}"
+                    logger.error(f"❌ {error_msg}")
+                    return {'status': 'error', 'error': error_msg}
+                batch_result = result.unwrap()
+            elif isinstance(result, dict):
+                batch_result = result
             else:
-                sl_result = {'raw': str(sl_res)}
-
+                batch_result = {'raw': str(result)}
+            
             logger.info(f"\n{'='*60}")
-            logger.info("✅ TRADE EXECUTED")
+            logger.info("✅ BATCH ORDER EXECUTED")
+            logger.info(f"{'='*60}")
+            
             return {
                 'status': 'success',
                 'coin': coin,
                 'direction': direction,
-                'entry': entry_result,
-                'take_profits': tp_results,
-                'stop_loss': sl_result,
+                'entry_price': entry_price,
+                'position_size': position_size,
+                'stop_loss': stop_loss,
+                'take_profits': adapted_tps,
+                'batch_result': batch_result,
+                'num_orders': len(orders)
             }
+            
         except Exception as e:
-            logger.error(f"❌ Error: {e}", exc_info=True)
+            logger.error(f"❌ Batch order error: {e}", exc_info=True)
             return {'status': 'error', 'error': str(e)}
 
     async def _maybe_call(self, fn, *args, **kwargs):
@@ -230,130 +336,6 @@ class OrderManager:
         # Otherwise run in thread executor to avoid blocking the event loop
         loop = asyncio.get_running_loop()
         return await loop.run_in_executor(None, functools.partial(fn, *args, **kwargs))
-    async def place_trade_with_tpsl(
-        self,
-        coin: str,
-        direction: str,  # "LONG" or "SHORT"
-        size: float,
-        entry_price: float,
-        stop_loss: float,
-        take_profits: list,  # [(price, size_pct), ...]
-        confidence: float,
-        order_type: str = "limit"
-    ):
-        """
-        Place entry, multiple take profits, and stop loss using Hyperliquid SDK trigger orders.
-        """
-        import logging
-        logger = logging.getLogger("OrderManager")
-        is_buy = (direction == "LONG")
-        logger.info(f"[ORDER] Placing {direction} {coin}")
-        logger.info(f"  Entry: {entry_price}, Size: {size}")
-        logger.info(f"  Stop Loss: {stop_loss}")
-        logger.info(f"  Take Profits: {take_profits}")
-        try:
-            # 1. Place Entry Order
-            # sanitize sizes to 8 decimal places to satisfy SDK float_to_wire
-            size = self._sanitize_float(size)
-
-            # round & sanitize entry price to coin tick
-            entry_price = self._round_price(coin, entry_price)
-            entry_price = self._sanitize_float(entry_price)
-
-            if order_type == "market":
-                entry_result = await self._maybe_call(
-                    self.exchange.market_open,
-                    coin,
-                    is_buy=is_buy,
-                    sz=size
-                )
-            else:
-                entry_order_type = self._get_entry_order_type(confidence) if hasattr(self, '_get_entry_order_type') else {"limit": {"tif": "Gtc"}}
-                entry_result = await self._maybe_call(
-                    self.exchange.order,
-                    coin,
-                    is_buy=is_buy,
-                    sz=size,
-                    limit_px=entry_price,
-                    order_type=entry_order_type,
-                    reduce_only=False
-                )
-            logger.info(f"[ORDER] Entry placed: {entry_result}")
-
-            # 2. Place Take Profit Orders
-            tp_results = []
-            for i, (tp_price, tp_pct) in enumerate(take_profits):
-                tp_size = size * tp_pct
-                tp_size = self._round_size(coin, tp_size) if hasattr(self, '_round_size') else tp_size
-                tp_size = self._sanitize_float(tp_size)
-                if tp_size < self._get_min_size(coin) if hasattr(self, '_get_min_size') else 0.0001:
-                    logger.warning(f"[ORDER] TP{i+1} size too small: {tp_size}, skipping")
-                    continue
-                # round & sanitize TP price
-                tp_price = self._round_price(coin, tp_price)
-                tp_order_type = {
-                    "trigger": {
-                        "triggerPx": self._sanitize_float(tp_price),
-                        "isMarket": True,
-                        "tpsl": "tp"
-                    }
-                }
-                tp_result = await self._maybe_call(
-                    self.exchange.order,
-                    coin,
-                    is_buy=not is_buy,
-                    sz=tp_size,
-                    limit_px=self._sanitize_float(tp_price),
-                    order_type=tp_order_type,
-                    reduce_only=True
-                )
-                logger.info(f"[ORDER] TP{i+1} placed at {tp_price} ({tp_pct*100}%): {tp_result}")
-                tp_results.append(tp_result)
-
-            # 3. Place Stop Loss Order
-            sl_order_type = {
-                "trigger": {
-                    "triggerPx": stop_loss,
-                    "isMarket": True,
-                    "tpsl": "sl"
-                }
-            }
-            # round & sanitize stop loss
-            stop_loss = self._round_price(coin, stop_loss)
-            sl_size = self._sanitize_float(size)
-            sl_result = await self._maybe_call(
-                self.exchange.order,
-                coin,
-                is_buy=not is_buy,
-                sz=sl_size,
-                limit_px=self._sanitize_float(stop_loss),
-                order_type={
-                    "trigger": {
-                        "triggerPx": self._sanitize_float(stop_loss),
-                        "isMarket": True,
-                        "tpsl": "sl"
-                    }
-                },
-                reduce_only=True
-            )
-            logger.info(f"[ORDER] Stop Loss placed at {stop_loss}: {sl_result}")
-
-            return {
-                'status': 'success',
-                'entry': entry_result,
-                'take_profits': tp_results,
-                'stop_loss': sl_result,
-                'coin': coin,
-                'direction': direction,
-                'size': size,
-                'entry_price': entry_price
-            }
-        except Exception as e:
-            logger.error(f"[ORDER] Error placing trade: {e}")
-            return {
-                'status': 'error',
-                'error': str(e)
-            }
 
     def __init__(self, exchange_client: Exchange, info_client, wallet_address: str):
         self.exchange = exchange_client

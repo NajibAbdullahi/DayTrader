@@ -17,6 +17,20 @@ class OrderBookManager:
         Get the latest orderbook data for a given coin from the cache.
         """
         return self.latest_books.get(coin)
+    
+    def get_orderbook(self, coin: str) -> Optional[Dict]:
+        """
+        Alias for get_latest_orderbook for compatibility.
+        Returns the cached orderbook data with proper structure.
+        """
+        ob = self.latest_books.get(coin)
+        if ob:
+            # Ensure structure has 'bids' and 'asks' keys
+            if 'bids' not in ob and 'bid' in ob:
+                ob['bids'] = [[ob['best_bid'], ob.get('bid_volume_10', 0)]]
+            if 'asks' not in ob and 'ask' in ob:
+                ob['asks'] = [[ob['best_ask'], ob.get('ask_volume_10', 0)]]
+        return ob
 
     async def fetch_orderbook(
         self, coin: str

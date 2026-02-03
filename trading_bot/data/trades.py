@@ -3,7 +3,7 @@ Trade Flow Manager - Estimates CVD from candles
 """
 from datetime import datetime
 from typing import Dict, Optional
-from hl import Info
+from hyperliquid.info import Info
 
 class TradeFlowManager:
     def __init__(self, info_client: Info):
